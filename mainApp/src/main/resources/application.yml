@@ -1,0 +1,36 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: main-app
+
+  cloud:
+    config:
+      enabled: false  # ✅ This disables the config server requirement
+
+    gateway:
+      routes:
+        - id: userService
+          uri: lb://userService
+          predicates:
+            - Path=/api/users/**
+        - id: courseService
+          uri: lb://courseService
+          predicates:
+            - Path=/api/courses/**
+        - id: reviewService
+          uri: lb://reviewService
+          predicates:
+            - Path=/api/reviews/**
+        - id: enrollService
+          uri: lb://enrollService
+          predicates:
+            - Path=/api/enrollments/**
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka
